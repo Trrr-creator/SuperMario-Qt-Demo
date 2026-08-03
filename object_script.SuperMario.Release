@@ -1,0 +1,15 @@
+release/main.o
+release/GameWindow.o
+release/GameEngine.o
+release/Player.o
+release/TileMap.o
+release/Enemy.o
+release/Coin.o
+release/FloatingText.o
+release/PowerUp.o
+release/SpriteRenderer.o
+release/SoundManager.o
+release/ParticleSystem.o
+release/moc_GameWindow.o
+release/moc_GameEngine.o
+release/moc_SoundManager.o

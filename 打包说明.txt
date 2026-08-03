@@ -1,0 +1,96 @@
+# 超级马力欧 - 打包说明
+## Tr工作室
+
+---
+
+## 方法一：简易打包（推荐）
+
+直接运行 `package.bat`，会创建一个便携版文件夹。
+
+### 步骤：
+1. 双击运行 `package.bat`
+2. 等待打包完成
+3. 将生成的 `SuperMario_Portable` 文件夹压缩成zip分发
+
+### 打包内容：
+- SuperMario.exe（主程序）
+- Qt依赖库（dll文件）
+- 平台插件（platforms目录）
+- 说明.txt
+
+---
+
+## 方法二：制作安装程序（使用NSIS）
+
+### 前提条件：
+1. 安装 [NSIS](https://nsis.sourceforge.io/Download)
+2. 已编译Release版本
+
+### 步骤：
+1. 运行 `build_installer.bat` 编译并收集依赖
+2. 右键 `installer\SuperMario.nsi` → Compile NSIS Script
+3. 生成的安装程序在 `installer\SuperMario_Setup.exe`
+
+### 安装程序功能：
+- ✅ 安装向导界面
+- ✅ 选择安装目录
+- ✅ 创建开始菜单快捷方式
+- ✅ 创建桌面快捷方式
+- ✅ 注册卸载程序
+- ✅ 控制面板可卸载
+
+---
+
+## 方法三：使用windeployqt手动打包
+
+### 步骤：
+
+1. **编译Release版本**
+   ```
+   qmake SuperMario.pro CONFIG+=release
+   nmake release
+   ```
+
+2. **收集Qt依赖**
+   ```
+   windeployqt release\SuperMario.exe
+   ```
+
+3. **打包文件**
+   将release目录下所有文件复制到一个文件夹
+
+---
+
+## 常见问题
+
+### Q: 运行时提示缺少dll
+A: 需要安装 Visual C++ 运行库
+- 下载地址: https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+### Q: 运行时提示缺少Qt平台插件
+A: 确保 `platforms\qwindows.dll` 文件存在
+
+### Q: 如何修改Qt路径
+A: 编辑 `build_installer.bat` 中的 `QT_DIR` 变量
+
+---
+
+## 文件说明
+
+| 文件 | 说明 |
+|------|------|
+| `package.bat` | 简易打包脚本 |
+| `build_installer.bat` | 完整打包脚本（需要NSIS） |
+| `installer\SuperMario.nsi` | NSIS安装程序脚本 |
+| `installer\LICENSE.txt` | 许可证文件 |
+
+---
+
+## 系统要求
+
+- Windows 7/8/10/11 (64位)
+- Visual C++ 2015-2022 运行库
+
+---
+
+**Tr工作室**

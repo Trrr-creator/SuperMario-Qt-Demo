@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/rec">
+        <file>01_qq_logo.jpg</file>
+        <file>OIP-C.jpg</file>
+        <file>暴走漫画.jpeg</file>
+        <file>竖屏背景.jpg</file>
+    </qresource>
+</RCC>

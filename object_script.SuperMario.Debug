@@ -1,0 +1,15 @@
+debug/main.o
+debug/GameWindow.o
+debug/GameEngine.o
+debug/Player.o
+debug/TileMap.o
+debug/Enemy.o
+debug/Coin.o
+debug/FloatingText.o
+debug/PowerUp.o
+debug/SpriteRenderer.o
+debug/SoundManager.o
+debug/ParticleSystem.o
+debug/moc_GameWindow.o
+debug/moc_GameEngine.o
+debug/moc_SoundManager.o
